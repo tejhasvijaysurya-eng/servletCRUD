@@ -1,4 +1,4 @@
-# Beginner Java Servlet Project
+# Java Servlet Project - Customer limit transactions
 
 A **backend-only Java web application** built using **Servlets, JDBC, MySQL, Tomcat, and Postman**.
 
