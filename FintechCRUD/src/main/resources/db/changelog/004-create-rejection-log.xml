@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="004" author="tejhas">
+        <createTable tableName="REJECTION_LOG">
+            <column name="rejection_log" type="int" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="CUSTOMER_id" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="decimal(12,2)"/>
+            <column name="reason" type="varchar(100)"/>
+            <column name="rejected_at" type="datetime"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="REJECTION_LOG"
+                baseColumnNames="CUSTOMER_id"
+                referencedTableName="CUSTOMER"
+                referencedColumnNames="CUSTOMER_id"
+                constraintName="fk_rejection_customer"/>
+    </changeSet>
+
+</databaseChangeLog>
