@@ -1,18 +1,22 @@
-package servlet;
+package org.example.servlet;
 
-import dao.CustomerDao;
-import model.Customer;
+import org.example.dao.CustomerDao;
+import org.example.model.Customer;
 
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public class CustomerServlet extends HttpServlet {
 
-    private CustomerDao dao = new CustomerDao();
+    private static final long serialVersionUID = 1L;
 
 
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) {
+    private final CustomerDao dao = new CustomerDao();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
             Customer c = new Customer();
             c.setCustomerId(Integer.parseInt(req.getParameter("id")));
@@ -21,19 +25,21 @@ public class CustomerServlet extends HttpServlet {
 
             dao.addCustomer(c);
             resp.getWriter().print("Customer Created");
+
         } catch (Exception e) {
-            e.printStackTrace();
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Failed to create customer");
         }
     }
 
-
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) {
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
             String id = req.getParameter("id");
             Customer c = dao.getCustomerById(id);
 
             if (c == null) {
-                resp.getWriter().print("Customer Not Found");
+                resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Customer Not Found");
                 return;
             }
 
@@ -43,13 +49,15 @@ public class CustomerServlet extends HttpServlet {
                             "\"name\":\"" + c.getCustomerName() + "\"," +
                             "\"mobile\":\"" + c.getMobileNo() + "\" }"
             );
+
         } catch (Exception e) {
-            e.printStackTrace();
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Failed to fetch customer");
         }
     }
 
-
-    protected void doPut(HttpServletRequest req, HttpServletResponse resp) {
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
             Customer c = new Customer();
             c.setCustomerId(Integer.parseInt(req.getParameter("id")));
@@ -58,22 +66,23 @@ public class CustomerServlet extends HttpServlet {
 
             dao.updateCustomer(c);
             resp.getWriter().print("Customer Updated");
+
         } catch (Exception e) {
-            e.printStackTrace();
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Failed to update customer");
         }
     }
 
-
-    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) {
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
             String id = req.getParameter("id");
             dao.deleteCustomer(id);
             resp.getWriter().print("Customer Deleted");
+
         } catch (Exception e) {
-            e.printStackTrace();
+            resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Failed to delete customer");
         }
     }
 }
-
-
-

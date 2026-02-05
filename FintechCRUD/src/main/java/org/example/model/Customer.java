@@ -1,9 +1,19 @@
-package model;
+package org.example.model;
 
 public class Customer {
     public int customerId;
     public String customerName;
     public String mobileNo;
+
+    public Customer(){
+
+    }
+    public Customer(int customerId,String customerName,String mobileNo){
+
+        this.customerId = customerId;
+        this.customerName = customerName;
+        this.mobileNo = mobileNo;
+    }
 
     public int getCustomerId() {
         return customerId;

@@ -1,7 +1,7 @@
-package servlet;
+package org.example.servlet;
 
-import dao.LimitDao;
-import dao.TransactionDao;
+import org.example.dao.CustomerLimitDao;
+import org.example.dao.TransactionDao;
 
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -16,7 +16,7 @@ public class TransactionServlet extends HttpServlet {
             String customerId = req.getParameter("customerId");
             double amount = Double.parseDouble(req.getParameter("amount"));
 
-            LimitDao limitDao = new LimitDao();
+            CustomerLimitDao limitDao = new CustomerLimitDao();
             TransactionDao txnDao = new TransactionDao();
 
             double dailyLimit = limitDao.getDailyLimit(customerId);
